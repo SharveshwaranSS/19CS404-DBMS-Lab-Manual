@@ -105,123 +105,203 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+Create a table named Invoices with the following constraints:
+InvoiceID as INTEGER should be the primary key.
+InvoiceDate as DATE.
+Amount as REAL should be greater than 0.
+DueDate as DATE should be greater than the InvoiceDate.
+OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
 
 ```sql
--- Paste your SQL code below for Question 1
+CREATE TABLE Invoices(
+InvoiceID INTEGER PRIMARY KEY,
+InvoiceDate DATE NOT NULL,
+Amount REAL CHECK (Amount>0),
+DueDate DATE CHECK (DueDate>InvoiceDate),
+OrderID INTEGER,
+FOREIGN KEY (OrderID) REFERENCES
+Orders(OrderID)
+);
 ```
 
 **Output:**
+<img width="1236" height="380" alt="image" src="https://github.com/user-attachments/assets/7b7022b6-809a-4c0c-a847-f4539d626dad" />
 
-![Output1](output.png)
 
 **Question 2**
 ---
--- Paste Question 2 here
+In the Student_details table, insert a student record where some fields are NULL, another record where all fields are filled without any NULL values, and a third record where some fields are filled, and others are left as NULL.
+
+RollNo      Name            Gender      Subject      MARKS
+----------  ------------    ----------  ----------   ----------
+205         Olivia Green    F
+207         Liam Smith      M           Mathematics  85
+208         Sophia Johnson  F           Science
 
 ```sql
--- Paste your SQL code below for Question 2
+insert into Student_details(RollNO,Name,Gender,Subject,MARKS)
+values (205,'Olivia Green','F',NULL,NULL),(207,'Liam Smith','M','Mathematic',85),(208,'Sophia Johns','F','Science',NULL)
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1230" height="375" alt="image" src="https://github.com/user-attachments/assets/6a6de8e2-5daf-4c44-be81-cba91d4b69c8" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+Insert a student with RollNo 201, Name David Lee, Gender M, Subject Physics, and MARKS 92 into the Student_details table.
 
 ```sql
--- Paste your SQL code below for Question 3
+insert into Student_details values(201,"David Lee","M","Physics",92)
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1206" height="316" alt="image" src="https://github.com/user-attachments/assets/85b97ea3-a230-4538-aa14-a56c680ea63b" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+Create a new table named products with the following specifications:
+product_id as INTEGER and primary key.
+product_name as TEXT and not NULL.
+list_price as DECIMAL (10, 2) and not NULL.
+discount as DECIMAL (10, 2) with a default value of 0 and not NULL.
+A CHECK constraint at the table level to ensure:
+list_price is greater than or equal to discount
+discount is greater than or equal to 0
+list_price is greater than or equal to 0
 
 ```sql
--- Paste your SQL code below for Question 4
+create table products(
+product_id integer primary key,
+product_name text not null,
+list_price decimal(10,2) not null,
+discount decimal(10,20 ) not null default 0,
+check(list_price>=discount AND discount>=0 AND list_price>=0)
+);
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1201" height="353" alt="image" src="https://github.com/user-attachments/assets/c7afa4e5-4ee6-4fda-a703-027aeda4a1a8" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+Insert all books from Out_of_print_books into Books
+
+Table attributes are ISBN, Title, Author, Publisher, YearPublished
 
 ```sql
--- Paste your SQL code below for Question 5
+INSERT INTO Books(ISBN, Title, Author, Publisher, YearPublished)SELECT ISBN, Title, Author, Publisher, YearPublished FROM Out_of_print_books;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1247" height="382" alt="image" src="https://github.com/user-attachments/assets/16637a8c-960c-4a40-bf27-0cb212496983" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write an SQL query to add two new columns, designation and net_salary, to the table Companies. The designation column should have a data type of varchar(50), and the net_salary column should have a data type of number.
 
 ```sql
--- Paste your SQL code below for Question 6
+ALTER TABLE Companies
+ADD COLUMN designation varchar(50);
+ALTER TABLE Companies
+ADD COLUMN net_salary number;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1242" height="466" alt="image" src="https://github.com/user-attachments/assets/6ecf2f0f-454c-45cf-af8c-4830156406e8" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+Create a table named Departments with the following columns:
+
+DepartmentID as INTEGER
+DepartmentName as TEXT
 
 ```sql
--- Paste your SQL code below for Question 7
+create table Departments(
+DepartmentID INTEGER,
+DepartmentName TEXT
+);
 ```
 
 **Output:**
+<img width="1227" height="437" alt="image" src="https://github.com/user-attachments/assets/74c875de-14bd-4559-a76e-86ab666f2284" />
 
-![Output7](output.png)
 
 **Question 8**
 ---
--- Paste Question 8 here
+Create a table named Department with the following constraints:
+DepartmentID as INTEGER should be the primary key.
+DepartmentName as TEXT should be unique and not NULL.
+Location as TEXT.
 
 ```sql
--- Paste your SQL code below for Question 8
+CREATE TABLE Department(
+DepartmentID  INTEGER PRIMARY KEY,
+DepartmentName TEXT UNIQUE NOT NULL,
+Location TEXT
+);
+ 
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1237" height="372" alt="image" src="https://github.com/user-attachments/assets/c76ff139-bad6-4a20-acdf-5726dcff5259" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write a SQL query to Add a new column Mobilenumber as number in the Student_details table.
+
+Sample table: Student_details
+
+ cid              name             type             notnu  dflt_value  pk
+---------------  ---------------  ---------------  -----  ----------  ----------
+0                RollNo           int              0                  1
+1                Name             VARCHAR(100)     1                  0
+2                Gender           TEXT             1                  0
+3                Subject          VARCHAR(30)      0                  0
+4                MARKS            INT (3)          0                  0
 
 ```sql
--- Paste your SQL code below for Question 9
+alter table Student_details 
+add column Mobilenumber number
+
 ```
 
 **Output:**
+<img width="1223" height="440" alt="image" src="https://github.com/user-attachments/assets/b859f164-4558-40df-b84a-6f5c5ae6f820" />
 
-![Output9](output.png)
 
 **Question 10**
 ---
--- Paste Question 10 here
+Create a table named Orders with the following constraints:
+OrderID as INTEGER should be the primary key.
+OrderDate as DATE should be not NULL.
+CustomerID as INTEGER should be a foreign key referencing Customers(CustomerID).
 
 ```sql
--- Paste your SQL code below for Question 10
+CREATE TABLE Orders(
+OrderID INTEGER PRIMARY KEY,
+OrderDate DATE NOT NULL,
+CustomerID INTEGER,
+FOREIGN KEY(CustomerID)REFERENCES Customers(CustomerID)
+);
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="1233" height="376" alt="image" src="https://github.com/user-attachments/assets/4e711c37-e1b8-4df7-9c03-57a2c25387be" />
+
 
 
 ## RESULT
